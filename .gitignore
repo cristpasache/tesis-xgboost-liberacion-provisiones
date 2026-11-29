@@ -1,0 +1,15 @@
+# Datos reales y salidas: nunca se suben (Anexo 06)
+datos/
+salidas/
+datos_prueba/
+salidas_prueba/
+config_prueba.py
+*.csv.gz
+PRIVADO_*
+*.xlsx
+*.log
+# excepto los CSV de huellas y conteos
+*.csv
+!docs/*.csv
+__pycache__/
+.ipynb_checkpoints/
