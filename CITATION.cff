@@ -4,8 +4,12 @@ title: "Cierre de observaciones de la tesis: XGBoost para predecir eventos de li
 authors:
   - family-names: "Pasache Rivas"
     given-names: "Cristhian Junior"
-version: "1.0.0"
-date-released: "2026-11-27"
+version: "1.0.1"
+date-released: "2026-12-01"
 license: MIT
 repository-code: "https://github.com/cristpasache/tesis-xgboost-liberacion-provisiones"
 keywords: [XGBoost, cobranza, provisiones, microfinanzas, reproducibilidad]
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24640848"
+    description: "DOI de la versión 1.0.0 (Zenodo)"

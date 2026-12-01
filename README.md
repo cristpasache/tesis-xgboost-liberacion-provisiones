@@ -25,7 +25,7 @@ El repositorio responde a la observación **O09 (fuentes, consultas y trazabilid
 | 04 Predictores en t0 | O04 | `04_predictores_t0.xlsx` |
 | 09 Disponibilidad al asignar (M−1 → M) | O04 | `09_disponibilidad_predictores.xlsx` |
 | 05 Universo y cupo de H2 | O06, O07 | `05_universo_h2.xlsx`, `protocolo_h2.json` |
-| 07 Evidencia de LIB | O01 | `07_evidencia_lib.xlsx`, `07_muestra_PUBLICA.xlsx` |
+| 07 Evidencia de LIB y anclaje SBS | O01 | `07_evidencia_lib.xlsx` (incluye las hojas `LIB1_anclaje_SBS_resumen` y `LIB1_categoria_SBS_ini_x_cierre`), `07_muestra_PUBLICA.xlsx` |
 | 06 Simulación bootstrap | O13 | `06_simulacion_bootstrap.xlsx` |
 | 08 Exploración de columnas | O09 | `08_valores_columnas.xlsx` |
 
@@ -72,8 +72,9 @@ Es la misma huella del protocolo de H2 versión 1.2 (Anexo 05 de la tesis).
 | Verificables / positivas | 377 986 / 83 608 |
 | Huella del protocolo de H2 (v1.2) | `d037fb83…4754509` |
 | Ejecuciones con resultados idénticos | 7 (20 a 26 de noviembre de 2026) |
+| Ejecución complementaria | 20261129T184751: añade el anclaje SBS por días (Tabla A3.8 de la tesis) y reproduce sin cambios todas las demás salidas |
 
-El notebook de este repositorio difiere del ejecutado solo en la configuración por defecto (nombres de archivo `efectividad-AAAAMM.csv`) y en una etiqueta del generador sintético; las reglas y los cálculos son los mismos.
+Desde la versión 1.0.1, el notebook de este repositorio es exactamente el de la ejecución 20261129T184751 (huella SHA-256 `bff6d29fe2310ef9a00a9afdfa53fbd0d687de7e005046f1ec56968997f14b75`). La versión 1.0.0 correspondía a la ejecución 20261126T180750 y difería de ella solo en la configuración por defecto de los nombres de archivo y en una etiqueta del generador sintético.
 
 ## Consultas de origen
 
@@ -85,6 +86,23 @@ El notebook de este repositorio difiere del ejecutado solo en la configuración 
 - la fecha de corte (día anterior a la ejecución).
 
 Las líneas marcadas con `--*` son parámetros manuales del mes.
+
+El Anexo 08 de la tesis reproduce solo los fragmentos que el texto cita; los números de línea remiten a estos archivos:
+
+| Fragmento del Anexo 08 | Archivo | Líneas |
+|---|---|---|
+| A. Origen de los predictores | `sql_origen/efectividad_anon.sql` | 10–11, 17–27, 39–44, 52, 54, 56–61 |
+| B. Región y sucursal al cierre de M−1 | `sql_origen/efectividad_anon.sql` | 128–133 |
+| C. Tramo contable de cierre y cálculo de LIB | `sql_origen/efectividad_anon.sql` | 69–72, 84–91, 99–107 |
+| D. Gestión del mes | `sql_origen/cobertura_anon.sql` | 42–44, 48–55, 64–68, 70–72 |
+| E. Fecha de corte | `sql_origen/efectividad_parametros_anon.py` | 1–11 |
+
+## Historial de versiones
+
+| Versión | Fecha | Cambios |
+|---|---|---|
+| 1.0.1 | 2026-12-01 | La sección 07 calcula la categoría del Reglamento SBS (Res. 11356-2008) con los días de atraso de cada evento LIB = 1 y añade dos hojas a `07_evidencia_lib.xlsx`. El notebook pasa a ser el de la ejecución 20261129T184751. Se documenta qué líneas reproduce el Anexo 08. Las consultas de `sql_origen/` y las demás secciones no cambian. |
+| 1.0.0 | 2026-11-27 | Primera publicación (DOI [10.5281/zenodo.24640848](https://doi.org/10.5281/zenodo.24640848)). |
 
 ## Cita
 

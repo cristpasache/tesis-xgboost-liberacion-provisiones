@@ -58,6 +58,32 @@ if tiene_tramos:
 else:
     log.warning("Columnas de tramo no configuradas; se omite la correspondencia.")
 
+# --- Anclaje SBS por días (O01): categoría del Reglamento SBS 11356-2008 (MYPE y consumo) ---
+# Normal ≤8; CPP 9–30; Deficiente 31–60; Dudoso 61–120; Pérdida >120. Tasas sin garantías: 1/5/25/60/100 %.
+def categoria_sbs(dias):
+    d = a_numero(dias)
+    c = np.select([d.isna(), d <= 8, d <= 30, d <= 60, d <= 120], ["SIN_DATO", "1_Normal", "2_CPP", "3_Deficiente", "4_Dudoso"], "5_Perdida")
+    return pd.Series(c, index=dias.index)
+
+if C.COL_DIAS_INI in df.columns and C.COL_DIAS_CIERRE in df.columns:
+    pos = df[df["_LIB"] == 1].copy()
+    pos["CAT_INI"] = categoria_sbs(pos[C.COL_DIAS_INI]); pos["CAT_CIERRE"] = categoria_sbs(pos[C.COL_DIAS_CIERRE])
+    tab = pd.crosstab(pos["CAT_INI"], pos["CAT_CIERRE"], margins=True).rename_axis(index="categoria_inicial", columns="categoria_cierre")
+    hojas["LIB1_categoria_SBS_ini_x_cierre"] = tab.reset_index()
+    di = a_numero(pos[C.COL_DIAS_INI])
+    resumen = pd.DataFrame({
+        "indicador": ["eventos LIB=1",
+                      "LIB=1 con DIAS_INI ≥ 31 (Deficiente o peor; tasa ≥ 25 %)",
+                      "LIB=1 con DIAS_INI = 30 (tramo 2 pero CPP; tasa 5 %)",
+                      "LIB=1 con DIAS_INI 1–29 (tramo 1)",
+                      "LIB=1 con DIAS_INI ≤ 0 o nulo (tramo 0)",
+                      "LIB=1 con cierre en Normal o CPP (DIA_CONTABLE_CIERRE ≤ 30)"],
+        "filas": [len(pos), int((di >= 31).sum()), int((di == 30).sum()), int(((di >= 1) & (di <= 29)).sum()),
+                  int((di.isna() | (di <= 0)).sum()), int((a_numero(pos[C.COL_DIAS_CIERRE]).fillna(0) <= 30).sum())]})
+    resumen["porcentaje"] = (100 * resumen["filas"] / max(len(pos), 1)).round(2)
+    hojas["LIB1_anclaje_SBS_resumen"] = resumen
+    log.info("Anclaje SBS por días (LIB=1):\n%s", resumen.to_string(index=False))
+
 panel = pd.read_csv(C.DIR_SALIDA / "panel.csv.gz", parse_dates=["CORTE"], low_memory=False, dtype={C.COL_OPERACION: str})
 panel["CATEGORIA"] = np.select(
     [panel["EXCLUIDA"], panel["ESTADO_RESULTADO"] == "positivo", panel["ESTADO_RESULTADO"] == "negativo"],
