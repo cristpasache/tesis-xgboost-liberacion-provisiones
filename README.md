@@ -101,7 +101,7 @@ El Anexo 08 de la tesis reproduce solo los fragmentos que el texto cita; los nú
 
 | Versión | Fecha | Cambios |
 |---|---|---|
-| 1.0.1 | 2026-12-01 | La sección 07 calcula la categoría del Reglamento SBS (Res. 11356-2008) con los días de atraso de cada evento LIB = 1 y añade dos hojas a `07_evidencia_lib.xlsx`. El notebook pasa a ser el de la ejecución 20261129T184751. Se documenta qué líneas reproduce el Anexo 08. Las consultas de `sql_origen/` y las demás secciones no cambian. |
+| 1.0.1 | 2026-12-01 | La sección 07 calcula la categoría del Reglamento SBS (Res. 11356-2008) con los días de atraso de cada evento LIB = 1 y añade dos hojas a `07_evidencia_lib.xlsx`. El notebook pasa a ser el de la ejecución 20261129T184751. Se documenta qué líneas reproduce el Anexo 08. Las consultas de `sql_origen/` y las demás secciones no cambian. DOI [10.5281/zenodo.24731405](https://doi.org/10.5281/zenodo.24731405). |
 | 1.0.0 | 2026-11-27 | Primera publicación (DOI [10.5281/zenodo.24640848](https://doi.org/10.5281/zenodo.24640848)). |
 
 ## Cita
